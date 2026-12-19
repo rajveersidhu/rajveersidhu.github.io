@@ -1,325 +1,189 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Rajveer Sidhu|Portfolio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rajveer Sidhu | Project Delivery &amp; Software</title>
+  <meta name="description" content="Rajveer Sidhu leads research administration projects at Kwantlen Polytechnic University and builds Demeta, a social app for web and iOS.">
+  <meta name="theme-color" content="#eeeff0">
+  <link rel="canonical" href="https://rajveersidhu.github.io/">
   <link rel="icon" type="image/png" href="favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rajveer Sidhu | Project Delivery &amp; Software">
+  <meta property="og:description" content="University IT, research administration, and independent software projects.">
+  <meta property="og:url" content="https://rajveersidhu.github.io/">
+  <meta property="og:image" content="https://rajveersidhu.github.io/images/portfolio-share.jpg">
+  <meta property="og:image:alt" content="Rajveer Sidhu’s introduction and current KPU role">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --bg:#0a0f1a; --panel:#0f1628; --ink:#e9eeff; --muted:#9db0ff; --line:rgba(255,255,255,.08);
-      --brand:#66f0c9; --brand2:#7a8cff; --cta-ink:#07111d; --shadow:0 12px 30px rgba(0,0,0,.35);
-      --radius:20px; --radius-sm:14px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-    a{color:var(--brand);text-decoration:none}
-    img{max-width:100%;display:block}
-
-    /* Top Nav */
-    header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(140%) blur(10px)}
-    nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
-    .brand{display:flex;align-items:center;gap:10px}
-    .brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:var(--shadow)}
-    .brand span{font-weight:700}
-    nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0}
-    nav a{color:var(--ink);opacity:.9;padding:8px 12px;border-radius:10px}
-    nav a:hover{opacity:1;background:rgba(255,255,255,.06)}
-
-    /* Sections */
-    section{padding:84px 20px}
-    .container{max-width:1200px;margin:0 auto}
-    h2{font-size:clamp(24px,3vw,34px);margin:0 0 16px}
-    .lead{color:var(--muted)}
-
-    /* Hero */
-    #home{position:relative;overflow:hidden}
-    .glow{position:absolute;inset:-25% -10% auto -10%;height:90vh;z-index:-1;filter:blur(40px);
-      background:
-        radial-gradient(60% 60% at 20% 30%, rgba(122,140,255,.25), transparent 60%),
-        radial-gradient(55% 55% at 80% 20%, rgba(102,240,201,.22), transparent 60%),
-        radial-gradient(70% 70% at 50% 80%, rgba(255,255,255,.05), transparent 70%);
-      animation:floaty 22s ease-in-out infinite alternate;
-    }
-    @keyframes floaty{to{transform:translateY(-40px) translateX(16px)}}
-    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
-    .title{font-size:clamp(34px,6vw,60px);line-height:1.1;margin:0 0 8px}
-    .subtitle{color:var(--muted);margin:0 0 28px}
-    .cta{display:inline-block;padding:12px 18px;border-radius:16px;font-weight:700;color:var(--cta-ink);
-      background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:var(--shadow);transition:transform .12s ease, filter .2s ease}
-    .cta:hover{transform:translateY(-1px);filter:saturate(115%)}
-    .statbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
-    .chip{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));
-      padding:8px 12px;border-radius:999px;font-size:13px}
-
-    /* Panels */
-    .panel{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border:1px solid var(--line);
-      border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
-
-    /* Projects */
-    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
-    .card{position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);
-      background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:var(--shadow);transform-style:preserve-3d}
-    .card-media{height:180px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(122,140,255,.25),rgba(102,240,201,.18));border-bottom:1px solid var(--line)}
-    .card-media img{width:120px;height:120px;object-fit:cover;border-radius:16px}
-    .card-body{padding:18px}
-    .card h3{margin:0 0 8px}
-    .card p{margin:0 0 14px;color:#d9e2ff}
-    .badgebar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-    .badge{padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:12px}
-
-    /* Skills */
-    .skills-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-
-    /* Contact */
-    form{display:grid;gap:12px}
-    input,textarea,button{font:inherit}
-    input,textarea{background:#0d1428;border:1px solid var(--line);color:var(--ink);border-radius:var(--radius-sm);padding:12px}
-    textarea{min-height:140px;resize:vertical}
-
-    /* Animations */
-    .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease, transform .7s ease}
-    .show{opacity:1;transform:none}
-    .tilt{transition:transform .15s ease}
-
-    /* Footer */
-    footer{padding:50px 20px;border-top:1px solid var(--line);color:var(--muted)}
-
-    /* Responsive */
-    @media (max-width: 900px){
-      .hero{grid-template-columns:1fr}
-    }
-
-    /* Motion preferences */
-    @media (prefers-reduced-motion: reduce){
-      .glow{animation:none}
-      .cta,.tilt{transition:none}
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/portfolio.js" defer></script>
 </head>
-<body>
-  <header>
-    <nav>
-      <div class="brand"><div class="brand-mark" aria-hidden="true"></div><span>Rajveer Sidhu</span></div>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="navigation glass wrap">
+    <a class="identity" href="#home"><span class="monogram" aria-hidden="true">RS</span><span>Rajveer Sidhu</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#projects">Work</a>
+      <a href="#about">Experience</a>
+      <a href="#software">Software</a>
+      <a href="demeta.html" target="_blank" rel="noopener" aria-label="Demeta project (opens in a new tab)">Demeta <span aria-hidden="true">↗</span></a>
+      <a href="#contact">Contact</a>
     </nav>
+    <a class="pill nav-resume" href="Resume/Resume2026.12.pdf">Résumé <span aria-hidden="true">↗</span></a>
   </header>
 
-  <!-- HERO -->
-  <section id="home">
-    <div class="glow" aria-hidden="true"></div>
-    <div class="container hero">
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="label">Project delivery &amp; software development</p>
+        <h1 id="hero-title">Rajveer<br> Sidhu</h1>
+        <p class="intro">I lead university IT projects at Kwantlen Polytechnic University and build Demeta, a social app for web and iOS.</p>
+        <div class="actions">
+          <a class="pill dark" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+          <a class="pill clear" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <aside class="role-card glass" aria-labelledby="role-title">
+        <div class="role-card-head"><p class="label">Current role</p><span>Since Oct 2026</span></div>
+        <h2 id="role-title">Project Leader</h2>
+        <p>Business Analyst Research<br>Kwantlen Polytechnic University</p>
+        <a href="#research-migration">Research administration migration <span aria-hidden="true">↗</span></a>
+      </aside>
+    </section>
+
+    <dl class="wrap metrics" aria-label="Career highlights">
+      <div><dt>Student service portfolios supported by IVY</dt><dd>4</dd></div>
+      <div><dt>Devices imaged and deployed at KPU</dt><dd>1,700+</dd></div>
+      <div><dt>IT service incidents resolved at KPU</dt><dd>600+</dd></div>
+    </dl>
+
+    <section class="wrap section" id="projects" aria-labelledby="work-title">
+      <div class="section-heading">
+        <h2 id="work-title">Selected work</h2>
+        <p>Research administration, university systems, and independent software.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature glass migration" id="research-migration">
+          <div class="feature-copy">
+            <p class="label">Research administration · KPU</p>
+            <h3>Moving research<br class="wide-only"> to EndpointIQ</h3>
+            <p>I lead discovery and coordinate testing and cutover for KPU’s move from ROMEO to EndpointIQ.</p>
+          </div>
+          <div class="migration-flow" aria-hidden="true"><span>ROMEO</span><span class="flow-arrow">→</span><span>EndpointIQ</span></div>
+          <details>
+            <summary>My role in the migration</summary>
+            <ul>
+              <li>Document how researchers prepare grant budgets and how staff review funding requests.</li>
+              <li>Translate approval rules, funding thresholds, and fee-waiver exceptions into requirements the vendor can configure.</li>
+              <li>Coordinate test access, data validation, and acceptance testing with Research Services, IT, and the vendor.</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="feature demeta" id="demeta">
+          <img src="images/demeta-cover.jpg" alt="" width="1500" height="643" decoding="async">
+          <div class="feature-copy">
+            <p class="label">Independent software · Web &amp; iOS</p>
+            <h3>Demeta</h3>
+            <p>A social app for photos, short videos, stories, and private messages.</p>
+            <a class="pill clear" href="demeta.html" target="_blank" rel="noopener" aria-label="Explore the Demeta project in a new tab">Explore project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+      <div class="work-notes">
+        <article>
+          <h3>IVY AI chatbot</h3>
+          <p>I led its rollout across the Registrar, Student Affairs, International, and Alumni, from conversation design through testing and launch readiness.</p>
+        </article>
+        <article>
+          <h3>Banner &amp; AppEnhancer</h3>
+          <p>I led the document management upgrade with IT and wrote release notes for the teams adopting it.</p>
+        </article>
+        <article>
+          <h3>Reporting &amp; data quality</h3>
+          <p>I wrote Oracle SQL queries for FAST reporting and validation, and led a country-code modernization initiative.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="experience-section" id="about" aria-labelledby="experience-title">
+      <div class="wrap section experience">
+        <header>
+          <h2 id="experience-title">Experience</h2>
+          <p>Project delivery built on a background in IT operations and systems support.</p>
+          <a class="pill clear" href="Resume/Resume2026.12.pdf">View résumé <span aria-hidden="true">↗</span></a>
+        </header>
+        <ol class="timeline" role="list">
+          <li>
+            <p class="label"><time datetime="2026-10">Oct 2026</time> – Present</p>
+            <h3>Project Leader, Business Analyst Research</h3>
+            <p class="organization">Kwantlen Polytechnic University · Information Technology</p>
+            <p>Lead discovery for research administration and document how staff review grant budgets and approve funding requests. Coordinate migration planning, testing, and cutover.</p>
+          </li>
+          <li>
+            <p class="label"><time datetime="2025-07">Jul 2025</time> – <time datetime="2026-10">Oct 2026</time></p>
+            <h3>Project Leader, Systems &amp; Projects</h3>
+            <p class="organization">Kwantlen Polytechnic University · Office of the Registrar</p>
+            <p>Led functional delivery for IVY and managed requirements, testing, sign-off, and release readiness for student services and enterprise systems projects.</p>
+          </li>
+          <li>
+            <p class="label"><time datetime="2022-03">Mar 2022</time> – <time datetime="2025-07">Jul 2025</time></p>
+            <h3>IT Support Analyst</h3>
+            <p class="organization">University of the Fraser Valley</p>
+            <p>Administered Windows infrastructure with Active Directory and SCCM and automated deployments with PowerShell.</p>
+            <p class="assignment"><strong>Technical Analyst · Windows 11 rollout</strong><br><time datetime="2023-12">Dec 2023</time> – <time datetime="2024-06">Jun 2024</time>. Triaged incidents, resolved compatibility issues, and documented fixes.</p>
+          </li>
+          <li>
+            <p class="label"><time datetime="2021-05">May 2021</time> – <time datetime="2022-03">Mar 2022</time></p>
+            <h3>System Support Technologist</h3>
+            <p class="organization">Kwantlen Polytechnic University</p>
+            <p>Led device imaging and deployment and resolved IT service incidents during the pandemic.</p>
+          </li>
+        </ol>
+        <dl class="background" id="skills">
+          <div><dt>Core skills</dt><dd>Requirements, process mapping, user acceptance testing, release communications, Oracle SQL and PL/SQL, Ellucian Banner, Microsoft 365.</dd></div>
+          <div><dt>Education &amp; credentials</dt><dd>Bachelor of Computer Information Systems, software development concentration, UFV. Computer Information Systems Diploma, KPU. ITIL 4 Foundation (2023) and CCNA (2019).</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap section" id="software" aria-labelledby="software-title">
+      <div class="section-heading">
+        <h2 id="software-title">Software projects</h2>
+        <a class="pill clear" href="https://github.com/rajveersidhu">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="software-list" role="list">
+        <li><div><h3>Money2Bank</h3><p>Interactive calculators for mortgages, investments, and savings.</p></div><p class="stack">React · Tailwind CSS</p><div class="project-links"><a href="https://money2bank.vercel.app/" aria-label="Open Money2Bank demo">Demo ↗</a><a href="https://github.com/rajveersidhu/Money2Bank" aria-label="Money2Bank source code">Code ↗</a></div></li>
+        <li><div><h3>IT Helpdesk Ticketing System</h3><p>Submit, assign, and track IT support requests.</p></div><p class="stack">Spring Boot · React · MySQL</p><div class="project-links"><a href="https://github.com/rajveersidhu/IT-Helpdesk-Ticketing-System" aria-label="IT Helpdesk Ticketing System source code">Code ↗</a></div></li>
+        <li><div><h3>Emotion Classification with BERT</h3><p>A text classifier for four emotions, built with a BERT model.</p></div><p class="stack">Python · BERT</p><div class="project-links"><a href="https://github.com/rajveersidhu/emotion-classification-bert" aria-label="Emotion Classification with BERT source code">Code ↗</a></div></li>
+        <li><div><h3>Log Analyzer</h3><p>A Python tool that flags suspicious login activity in system logs.</p></div><p class="stack">Python · Log analysis</p><div class="project-links"><a href="https://github.com/rajveersidhu/log-analyzer" aria-label="Log Analyzer source code">Code ↗</a></div></li>
+        <li><div><h3>Snake</h3><p>My first JavaScript game project, playable in the browser.</p></div><p class="stack">JavaScript</p><div class="project-links"><a href="https://rajveersidhu.github.io/MyFirstGame/" aria-label="Play Snake">Play ↗</a><a href="https://github.com/rajveersidhu/MyFirstGame" aria-label="Snake source code">Code ↗</a></div></li>
+      </ul>
+    </section>
+
+    <section class="wrap contact glass" id="contact" aria-labelledby="contact-title">
       <div>
-        <h1 class="title reveal">Hi, I'm Rajveer</h1>
-        <p class="subtitle reveal">I lead university‑wide IT projects that modernize student services and enterprise systems. Recent work includes implementing IVY, a university‑wide AI chatbot supporting the Registrar, Student Affairs, International and Alumni portfolios, and coordinating major upgrades to Banner Document Management (BDMS) and OpenText AppEnhancer. I specialise in bridging business needs and technical solutions and have delivered optimized SQL queries and data quality improvements.</p>
-        <a class="cta reveal" href="#projects">See Projects</a>
-        <div class="statbar reveal">
-          <span class="chip">Ellucian Banner & OpenText AppEnhancer</span>
-          <span class="chip">Oracle SQL / PL‑SQL</span>
-          <span class="chip">AI Chatbot Implementation (IVY)</span>
-          <span class="chip">User Acceptance Testing & Sign‑off</span>
-        </div>
+        <h2 id="contact-title">Get in touch</h2>
+        <p>Reach me here or on LinkedIn to talk about my work.</p>
+        <a class="pill clear" href="https://www.linkedin.com/in/rajveer-sidhu">LinkedIn <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="panel reveal">
-        <h3 style="margin-top:0">What I do</h3>
-        <p class="lead">Turn complex business goals into delivered solutions. I gather requirements, design chatbot decision trees, engage stakeholders, and coordinate cross‑functional teams to build and deploy technology that enhances the student and staff experience. My work includes leading user‑acceptance testing, facilitating vendor‑led training and onboarding, and authoring stakeholder‑tailored release notes.</p>
-        <p><a class="cta" href="Resume/Resume2026.4.pdf">Download Resume</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container">
-      <h2 class="reveal">About</h2>
-      <p class="reveal">Since July 2025 I have served as the Functional Project Manager for Systems & Projects at Kwantlen Polytechnic University (KPU). In this role I lead the university‑wide implementation of IVY, an AI chatbot supporting student services. I manage functional planning, requirements gathering and stakeholder engagement, design chatbot decision trees and escalation workflows, coordinate user‑acceptance testing, oversee training and onboarding and ensure go‑live readiness. Beyond the chatbot project, I directed an enterprise upgrade of BDMS to OpenText AppEnhancer, wrote optimized SQL queries for FAST reporting and data validation, drove a country‑code modernisation initiative, and authored comprehensive release notes to support adoption.</p>
-
-<p class="reveal">From March 2022 to July 2025 I worked at the University of the Fraser Valley (UFV) as an IT Support Analyst and Technical Analyst. There I administered Windows‑based infrastructure using Active Directory and SCCM, automated deployments with batch/PowerShell scripts, managed Group Policy and role‑based access controls, and assisted in the Windows 11 rollout by resolving incidents and documenting processes. I also collaborated with departments to propose technical solutions and improve adoption.</p>
-
-<p class="reveal">Earlier, as a System Support Technologist at KPU (May 2021 – March 2022) I led imaging and deployment for more than 1,700 devices and resolved over 600 IT service incidents during the pandemic.</p>
-
-<p class="reveal">I hold a Bachelor of Computer Information Systems (software development concentration) from the University of the Fraser Valley and a Computer Information Systems Diploma from KPU. I am actively pursuing CISSP certification and hold ITIL v4 Foundation (2023) and CCNA (2019) credentials.</p>
-      <p class="reveal"></p>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="container">
-      <h2 class="reveal">Skills</h2>
-      <div class="skills-wrap">
-        <div class="panel reveal">
-          <h3>Business Analysis & Delivery</h3>
-          <p class="lead">Requirements, process mapping, UAT coordination, release notes, sign‑off ceremonies.</p>
+      <form id="contact-form" action="https://formspree.io/f/xgegjgvv" method="post">
+        <div class="form-row">
+          <label for="name">Name<input id="name" name="name" autocomplete="name" required></label>
+          <label for="email">Email<input id="email" type="email" name="_replyto" autocomplete="email" required></label>
         </div>
-        <div class="panel reveal">
-          <h3>Platforms</h3>
-          <p class="lead">Ellucian Banner (SIS), BDMS / OpenText AppEnhancer, FAST Reporting, M365 (SharePoint/Teams/Planner).</p>
+        <label for="message">Message<textarea id="message" name="message" rows="4" required></textarea></label>
+        <div class="contact-actions">
+          <button class="pill dark" type="submit">Send message <span aria-hidden="true">↗</span></button>
+          <p class="form-status" role="status" aria-atomic="true"></p>
         </div>
-        <div class="panel reveal">
-          <h3>Data</h3>
-          <p class="lead">Oracle SQL & PL‑SQL, validation queries, clean extracts, performance hygiene.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+      </form>
+    </section>
+  </main>
 
-  <!-- PROJECTS (ONLY THE THREE SPECIFIED) -->
-  <section id="projects">
-    <div class="container">
-      <h2 class="reveal">Projects</h2>
-      <div class="projects">
-        <!-- Project 1 -->
-        <article class="card tilt reveal" tabindex="0">
-          <div class="card-media">
-            <img src="images/project1.png" alt="AI-Based Emotion Classification Using BERT" />
-          </div>
-          <div class="card-body">
-            <h3>AI-Based Emotion Classification Using BERT</h3>
-            <p>This project implements a BERT-based emotion classification model to analyze and classify text into four emotions: Happy, Sad, Angry, and Neutral. The model leverages transformer-based deep learning to detect emotions from textual input.</p>
-            <div class="badgebar">
-              <span class="badge">Python</span><span class="badge">BERT</span><span class="badge">NLP</span>
-            </div>
-            <p style="margin-top:12px"><a class="cta" href="https://github.com/rajveersidhu/emotion-classification-bert" target="_blank" rel="noopener">View on GitHub</a></p>
-          </div>
-        </article>
-        <!-- Project 2 -->
-        <article class="card tilt reveal" tabindex="0">
-          <div class="card-media">
-            <img src="images/project2.png" alt="Log Analyzer for Suspicious Activity" />
-          </div>
-          <div class="card-body">
-            <h3>Log Analyzer for Suspicious Activity</h3>
-            <p>🚀 A Python-based tool that detects suspicious login attempts and unauthorized access from system logs.</p>
-            <div class="badgebar">
-              <span class="badge">Python</span><span class="badge">Security</span><span class="badge">Logs</span>
-            </div>
-            <p style="margin-top:12px"><a class="cta" href="https://github.com/rajveersidhu/log-analyzer" target="_blank" rel="noopener">View on GitHub</a></p>
-          </div>
-        </article>
-         <!-- Project 3 -->
-        <article class="card tilt reveal" tabindex="0">
-          <div class="card-media">
-            <img src="images/project1.png" alt="MyFirstGame" />
-          </div>
-          <div class="card-body">
-            <h3>SNAKE Game</h3>
-            <p>This is my first attempt at making a very simple game.</p>
-            <div class="badgebar">
-              <span class="badge">JavaScript</span>
-            </div>
-            <p style="margin-top:12px"><a class="cta" href="https://github.com/rajveersidhu/MyFirstGame" target="_blank" rel="noopener">View on GitHub</a></p>
-            <p style="margin-top:12px"><a class="cta" href="https://rajveersidhu.github.io/MyFirstGame/" class="project-card">Play Snake</a></p>
-          </div>
-        </article>
-        <!-- Project 4 -->
-        <article class="card tilt reveal" tabindex="0">
-          <div class="card-media">
-            <img src="images/project1.png" alt="Money2Bank" />
-          </div>
-          <div class="card-body">
-            <h3>Money2Bank Financial Calculators</h3>
-            <p>Smart, simple, and intuitive financial calculators to plan your mortgage, investments, and savings. All in one place.</p>
-            <div class="badgebar">
-              <span class="badge">React.js</span><span class="badge">Tailwind CSS</span><span class="badge">Recharts/Chart.js</span><span class="badge">Vercel</span>
-            </div>
-            <p style="margin-top:12px"><a class="cta" href="https://Money2Bank.vercel.app/" target="_blank" rel="noopener">View</a></p>
-            <p style="margin-top:12px"><a class="cta" href="https://github.com/rajveersidhu/Money2Bank" target="_blank" rel="noopener">View on GitHub</a></p>
-          </div>
-        </article>
-        <!-- Project 5 -->
-        <article class="card tilt reveal" tabindex="0">
-          <div class="card-media">
-            <img src="images/project1.png" alt="IT Helpdesk Ticketing System" />
-          </div>
-          <div class="card-body">
-            <h3>IT Helpdesk Ticketing System</h3>
-            <p>An IT Helpdesk Ticketing System designed to manage and streamline technical support requests efficiently. Users can submit tickets, IT staff can assign and track them, and admins can generate reports and analytics.</p>
-            <div class="badgebar">
-              <span class="badge">Spring Boot</span><span class="badge">React.js</span><span class="badge">MySQL</span>
-            </div>
-            <p style="margin-top:12px"><a class="cta" href="https://github.com/rajveersidhu/" target="_blank" rel="noopener">View on GitHub</a></p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <h2 class="reveal">Contact</h2>
-      <div class="skills-wrap">
-        <div class="panel reveal">
-          <form id="contact-form" action="https://formspree.io/f/xgegjgvv" method="POST">
-            <input type="text" id="name" name="name" placeholder="Your Name" required />
-            <input type="email" id="email" name="_replyto" placeholder="Your Email" required />
-            <textarea id="message" name="message" placeholder="Your Message" required></textarea>
-            <button class="cta" type="submit">Send Message</button>
-          </form>
-          <div id="form-status" class="lead" style="margin-top:8px"></div>
-        </div>
-        <div class="panel reveal">
-          <h3>Elsewhere</h3>
-          <p><a href="https://github.com/rajveersidhu" target="_blank" rel="noopener">GitHub</a> · <a href="https://linkedin.com/in/rajveer-sidhu" target="_blank" rel="noopener">LinkedIn</a></p>
-          <p class="lead">Prefer LinkedIn for quick responses.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">© <span id="y"></span> Rajveer Sidhu — Built with vanilla HTML/CSS/JS and a splash of animation.</div>
-  </footer>
-
-  <script>
-    // Year stamp
-    document.getElementById('y').textContent = new Date().getFullYear();
-
-    // Reveal on scroll
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
-    },{threshold:0.12, rootMargin:'0px 0px -10% 0px'});
-    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-    // Tilt cards
-    const maxTilt = 8; // deg
-    function tilt(card, x, y){
-      const r = card.getBoundingClientRect();
-      const px=(x-r.left)/r.width, py=(y-r.top)/r.height;
-      const rx=(py-.5)*maxTilt, ry=(px-.5)*-maxTilt;
-      card.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
-    }
-    function reset(c){ c.style.transform='rotateX(0) rotateY(0)'; }
-    document.querySelectorAll('.tilt').forEach(c=>{
-      c.addEventListener('mousemove',e=>tilt(c,e.clientX,e.clientY));
-      c.addEventListener('mouseleave',()=>reset(c));
-      c.addEventListener('focus',()=>c.style.transform='translateY(-2px)');
-      c.addEventListener('blur',()=>reset(c));
-    });
-
-    // Parallax hero chips for micro depth
-    const chips = document.querySelectorAll('.chip');
-    window.addEventListener('scroll',()=>{
-      const sy = window.scrollY; let i=0; chips.forEach(ch=>{ ch.style.transform=`translateY(${(i++%2?1:-1)*(sy*.02)}px)`; });
-    }, {passive:true});
-
-    // Form feedback
-    const form = document.getElementById('contact-form');
-    const status = document.getElementById('form-status');
-    if(form){
-      form.addEventListener('submit',()=>{ if(status) status.textContent='Sending…'; });
-    }
-  </script>
+  <footer class="wrap footer"><p>© Rajveer Sidhu</p><a href="#home">Back to top <span aria-hidden="true">↑</span></a></footer>
 </body>
 </html>

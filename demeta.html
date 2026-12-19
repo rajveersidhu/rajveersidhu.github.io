@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demeta Project | Rajveer Sidhu</title>
+  <meta name="description" content="How Rajveer Sidhu built Demeta, a social app for web and iOS with photo sharing, short videos, and private messaging.">
+  <meta name="theme-color" content="#eeeff0">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Demeta Project | Rajveer Sidhu">
+  <meta property="og:description" content="See Stories and Cassettes in the Demeta web app on Mac, and watch a post sent to Messages on iPhone.">
+  <meta property="og:url" content="https://rajveersidhu.github.io/demeta.html">
+  <meta property="og:image" content="https://rajveersidhu.github.io/images/demeta-share.jpg">
+  <meta property="og:image:alt" content="Demeta walkthroughs on Mac and iPhone">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://rajveersidhu.github.io/demeta.html">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/demeta.css">
+  <script src="js/demeta.js" defer></script>
+</head>
+<body class="showcase-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="navigation showcase-navigation glass wrap">
+    <a class="identity" href="index.html"><span class="monogram" aria-hidden="true">←</span><span>Rajveer Sidhu</span></a>
+    <div class="showcase-links">
+      <a class="pill dark" href="https://demeta.ca/">Open Demeta <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="wrap demo-stage" id="demo" aria-labelledby="showcase-title">
+      <div class="demo-intro">
+        <p class="label">Demeta on Mac</p>
+        <h1 id="showcase-title">Demeta</h1>
+        <p>I built Demeta for sharing photos, stories, and short videos with friends, with private conversations in the same app.</p>
+        <div class="demo-guide glass">
+          <h2>Stories and Cassettes</h2>
+          <p>Open a friend’s Story, advance to the next photo, then switch to Cassettes and scroll to another short video.</p>
+        </div>
+        <a class="case-study-link" href="#case-study">Read the case study <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="demo-recording mac-recording" aria-labelledby="mac-recording-caption">
+        <video data-demo muted playsinline loop preload="none" poster="images/demeta-mac-demo-poster.jpg" aria-label="Demeta web app showing Stories and browsing Cassettes">
+          <source src="media/demeta-mac-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption id="mac-recording-caption">Demeta web app recorded in Chrome on Mac with sample data.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap iphone-stage glass" aria-labelledby="iphone-demo-title">
+      <div class="iphone-intro">
+        <p class="label">Demeta on iPhone Air</p>
+        <h2 id="iphone-demo-title">Share a post in Messages</h2>
+        <p>Send a photo post to a friend without leaving the feed, then open your conversation to see it in the inbox.</p>
+        <ol class="demo-chapters">
+          <li>Open the share menu on a photo post.</li>
+          <li>Find the recipient and send the post.</li>
+          <li>Open Messages to see the post in the conversation.</li>
+        </ol>
+      </div>
+      <figure class="demo-recording iphone-recording" aria-labelledby="iphone-recording-caption">
+        <video data-demo muted playsinline loop preload="none" poster="images/demeta-demo-poster.jpg" aria-label="Demeta iPhone app showing a photo post shared to Messages">
+          <source src="media/demeta-share-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption id="iphone-recording-caption">Demeta iOS app recorded in the iPhone Air simulator with sample data.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap demeta-story" id="case-study" aria-labelledby="case-study-title">
+      <header class="story-heading">
+        <div>
+          <p class="label">Project overview</p>
+          <h2 id="case-study-title">A social app for friends</h2>
+        </div>
+        <p>A photo, short video, or conversation each needs a different space. I built Demeta with a photo-and-stories feed, a separate short-video viewer, and an inbox for private conversations.</p>
+      </header>
+
+      <dl class="story-facts glass">
+        <div><dt>My role</dt><dd>Product design and development</dd></div>
+        <div><dt>Platforms</dt><dd>Web and native iOS</dd></div>
+        <div><dt>Stack</dt><dd>React, TypeScript, SwiftUI, Supabase</dd></div>
+      </dl>
+
+      <div class="story-section">
+        <h3>What you can do</h3>
+        <div class="story-features">
+          <article class="glass">
+            <h4>Photos and stories</h4>
+            <p>Share photos to your feed, post a temporary story, or save a story as a highlight on your profile.</p>
+          </article>
+          <article class="glass">
+            <h4>Cassettes</h4>
+            <p>Watch short videos in a dedicated full-screen feed where you can react, comment, or send a video to a friend.</p>
+          </article>
+          <article class="glass">
+            <h4>Private messaging</h4>
+            <p>Share posts straight to an inbox, reply to specific messages, and search older conversations for something you remember.</p>
+          </article>
+        </div>
+      </div>
+
+      <section class="story-build glass" aria-labelledby="story-build-title">
+        <div>
+          <h3 id="story-build-title">Behind the build</h3>
+          <p>I built the web app in React and TypeScript and the native iPhone experience in SwiftUI. Both use the same Supabase backend for accounts and share the same conversations.</p>
+        </div>
+        <div>
+          <h4>Keeping the inbox usable offline</h4>
+          <p>On iPhone, recent conversations reopen from an account-specific cache. Previously loaded messages stay readable and searchable when the connection drops. The app checks for newer messages when it can reach the server and clears the cache on sign-out.</p>
+        </div>
+      </section>
+
+      <div class="story-actions">
+        <a class="pill dark" href="https://demeta.ca/">Open Demeta <span aria-hidden="true">↗</span></a>
+        <a class="pill clear" href="#demo">Back to the walkthroughs <span aria-hidden="true">↑</span></a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
