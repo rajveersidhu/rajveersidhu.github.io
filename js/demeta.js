@@ -41,21 +41,11 @@ portfolioLink.addEventListener("click", (event) => {
   }
 });
 
-const demos = [...document.querySelectorAll("video[data-demo]")];
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const visibleDemos = new Set();
-
-function syncDemos() {
-  for (const demo of demos) {
-    if (visibleDemos.has(demo) && !document.hidden && !reducedMotion.matches) {
-      demo.play().catch(() => {});
-    } else {
-      demo.pause();
-    }
-  }
-}
-
 if ("IntersectionObserver" in window) {
+  let demos = [...document.querySelectorAll("video[data-demo]")];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let wasReduced = reducedMotion.matches;
+  const visibleDemos = new Set();
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (entry.intersectionRatio >= 0.35) visibleDemos.add(entry.target);
@@ -64,7 +54,36 @@ if ("IntersectionObserver" in window) {
     syncDemos();
   }, { rootMargin: "-8% 0px -8% 0px", threshold: 0.35 });
 
+  function syncDemos() {
+    const reduce = reducedMotion.matches;
+    const motionRestored = wasReduced && !reduce;
+    wasReduced = reduce;
+
+    if (motionRestored) {
+      // Give Safari fresh media elements after an accessibility setting change.
+      observer.disconnect();
+      observer.takeRecords();
+      visibleDemos.clear();
+      demos = demos.map((demo) => {
+        demo.pause();
+        const replacement = demo.cloneNode(true);
+        demo.replaceWith(replacement);
+        observer.observe(replacement);
+        return replacement;
+      });
+    }
+
+    for (const demo of demos) {
+      if (visibleDemos.has(demo) && !document.hidden && !reduce) {
+        demo.play().catch(() => {});
+      } else {
+        demo.pause();
+      }
+    }
+  }
+
   demos.forEach((demo) => observer.observe(demo));
   document.addEventListener("visibilitychange", syncDemos);
+  window.addEventListener("pageshow", syncDemos);
   reducedMotion.addEventListener("change", syncDemos);
 }
