@@ -1,22 +1,35 @@
 "use strict";
 
-const key = "portfolio-helpdesk-v1";
-const samples = [
-  [1048, "Classroom projector has no signal", "The instructor display in Room A204 loses the HDMI signal when a laptop is connected.", "High", "Open", "Unassigned"],
-  [1047, "New staff member needs shared drive access", "Grant Finance read access to the month-end reporting folder after manager approval.", "Medium", "In progress", "Maya Chen"],
-  [1046, "Library printer shows an offline status", "The north-floor printer is powered on. The service queue shows it is unreachable.", "Medium", "Open", "Unassigned"],
-  [1045, "Replace a damaged laptop charger", "Swap the 65W USB-C charger at the service counter. The laptop works on a spare.", "Low", "Resolved", "Jordan Lee"],
-].map(([id, subject, description, priority, status, assignee]) => ({
-  id, subject, description, priority, status, assignee,
-  activity: status === "Open" ? ["Request received."] : ["Request received.", `Assigned to ${assignee}. Status set to ${status}.`],
-}));
+const guestKey = "portfolio-helpdesk-guest-v1";
+const legacyKey = "portfolio-helpdesk-v1";
+const api = document.querySelector('meta[name="helpdesk-api"]').content;
+const tokenPattern = /^[0-9a-f]{64}$/;
+let token;
+let sessionOnly = false;
 
-function readTickets() {
+function browserToken() {
+  if (token) return token;
+  const fresh = () => Array.from(crypto.getRandomValues(new Uint8Array(32)),
+    byte => byte.toString(16).padStart(2, "0")).join("");
   try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (Array.isArray(saved) && saved.length) return saved;
-  } catch {}
-  return structuredClone(samples);
+    const saved = localStorage.getItem(guestKey);
+    if (saved && tokenPattern.test(saved)) return saved;
+    const key = fresh();
+    localStorage.setItem(guestKey, key);
+    return key;
+  } catch {
+    sessionOnly = true;
+    return fresh();
+  }
+}
+
+function browserTickets() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(legacyKey));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
 }
 
 const byId = id => document.getElementById(id);
@@ -28,19 +41,84 @@ const statusMessage = byId("queue-status");
 const detail = byId("ticket-detail");
 const update = byId("update-ticket");
 const create = byId("create-ticket");
-let tickets = readTickets();
-let selected = tickets[0].id;
+const reset = byId("reset");
+const reload = byId("reload");
+const importButton = byId("import-tickets");
+const connection = byId("connection-status");
+const legacyTickets = browserTickets();
+let tickets = [];
+let selected;
+let revision = null;
+let busy = false;
 
-function saveTickets() {
+function feedback(element, message, kind = "muted") {
+  element.textContent = message;
+  element.className = `small ${kind}`;
+}
+
+function setBusy(state) {
+  busy = state;
+  const locked = state || revision === null;
+  for (const control of [...create.elements, ...update.elements, reset, importButton]) {
+    control.disabled = locked;
+  }
+  reload.disabled = state;
+  byId("import-panel").hidden = revision !== 0 || !legacyTickets.length;
+}
+
+function applyQueue(data, selection = selected) {
+  revision = data.version;
+  tickets = data.tickets;
+  selected = tickets.some(ticket => ticket.id === selection) ? selection : tickets[0]?.id;
+  renderQueue();
+  renderDetail();
+}
+
+async function queueRequest(action, { payload = {}, status = connection, progress, onSuccess } = {}) {
+  if (busy || (action !== "load" && revision === null)) return;
+  setBusy(true);
+  feedback(status, progress);
   try {
-    localStorage.setItem(key, JSON.stringify(tickets));
-    return "";
+    if (!token) token = navigator.locks
+      ? await navigator.locks.request(guestKey, browserToken)
+      : browserToken();
+    const response = await fetch(api, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Helpdesk-Token": token },
+      body: JSON.stringify({ action, version: revision, ...payload }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(12000),
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      if (data.outcome === "conflict") applyQueue(data);
+      if (data.outcome === "expired") {
+        revision = null;
+        feedback(connection, "This queue expired. Select Reload queue to open a new sample queue.", "error");
+      }
+      feedback(status, data.message || "The request could not be completed. Try again.", "error");
+      return;
+    }
+    if (!Number.isInteger(data.version) || !Array.isArray(data.tickets)) throw new Error("Invalid queue response");
+    applyQueue(data, action === "create" ? data.changedId : action === "reset" ? null : selected);
+    onSuccess?.(data);
   } catch {
-    return " Changes are available for this session only.";
+    feedback(status, "Couldn’t reach the helpdesk. Try again to confirm the change.", "error");
+  } finally {
+    setBusy(false);
   }
 }
 
-function renderQueue(message = "") {
+function loadQueue() {
+  queueRequest("load", {
+    progress: "Connecting to the helpdesk…",
+    onSuccess: () => feedback(connection, sessionOnly
+      ? "Connected. Browser storage is unavailable, so this queue will be accessible only until you leave this page."
+      : "Connected. Ticket changes are saved to the server."),
+  });
+}
+
+function renderQueue() {
   const countIds = { Open: "count-open", "In progress": "count-progress", Resolved: "count-resolved" };
   for (const [status, id] of Object.entries(countIds)) {
     byId(id).textContent = tickets.filter(ticket => ticket.status === status).length;
@@ -52,7 +130,7 @@ function renderQueue(message = "") {
     && (!statusFilter.value || ticket.status === statusFilter.value)
     && (!priorityFilter.value || ticket.priority === priorityFilter.value)
   );
-  statusMessage.textContent = `${message}${message ? " " : ""}${shown.length} of ${tickets.length} tickets shown.`;
+  statusMessage.textContent = `${shown.length} of ${tickets.length} tickets shown.`;
   if (!shown.length) {
     const empty = document.createElement("li");
     empty.textContent = "No tickets match these filters.";
@@ -71,6 +149,8 @@ function renderQueue(message = "") {
     button.setAttribute("aria-pressed", String(ticket.id === selected));
     button.setAttribute("aria-controls", "ticket-detail");
     button.addEventListener("click", () => {
+      if (busy) return;
+      feedback(byId("update-status"), "");
       selected = ticket.id;
       ticketList.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed", "false");
       button.setAttribute("aria-pressed", "true");
@@ -115,20 +195,15 @@ priorityFilter.addEventListener("change", () => renderQueue());
 
 update.addEventListener("submit", event => {
   event.preventDefault();
-  const ticket = tickets.find(item => item.id === selected);
-  const changes = [];
-  const { assignee, status } = update.elements;
-  if (ticket.assignee !== assignee.value) changes.push(assignee.value === "Unassigned" ? "Assignment cleared." : `Assigned to ${assignee.value}.`);
-  if (ticket.status !== status.value) changes.push(`Status changed from ${ticket.status} to ${status.value}.`);
-  if (!changes.length) {
-    renderQueue("Ticket is up to date.");
-    return;
-  }
-  ticket.assignee = assignee.value;
-  ticket.status = status.value;
-  ticket.activity.push(...changes);
-  renderQueue(`Ticket HD-${ticket.id} updated.${saveTickets()}`);
-  renderDetail();
+  const status = byId("update-status");
+  const { assignee, status: ticketStatus } = update.elements;
+  queueRequest("update", {
+    payload: { id: selected, assignee: assignee.value, status: ticketStatus.value },
+    status,
+    progress: "Saving ticket…",
+    onSuccess: data => feedback(status, data.outcome === "unchanged"
+      ? "Ticket is up to date." : `Ticket HD-${data.changedId} saved.`),
+  });
 });
 
 for (const field of [create.elements.subject, create.elements.description]) {
@@ -144,26 +219,42 @@ create.addEventListener("submit", event => {
       return;
     }
   }
-  selected = Math.max(...tickets.map(ticket => ticket.id)) + 1;
-  tickets.unshift({
-    id: selected, subject: subject.value.trim(), description: description.value.trim(), priority: priority.value,
-    status: "Open", assignee: "Unassigned", activity: ["Request received."],
+  const status = byId("create-status");
+  queueRequest("create", {
+    payload: { ticket: { subject: subject.value.trim(), description: description.value.trim(), priority: priority.value } },
+    status,
+    progress: "Creating ticket…",
+    onSuccess: ({ changedId }) => {
+      resetFilters();
+      create.reset();
+      renderQueue();
+      feedback(status, `Ticket HD-${changedId} created.`);
+    },
   });
-  resetFilters();
-  create.reset();
-  renderQueue(`Ticket HD-${selected} created.${saveTickets()}`);
-  renderDetail();
-  byId("detail-title").focus();
 });
 
-byId("reset").addEventListener("click", () => {
-  tickets = structuredClone(samples);
-  selected = tickets[0].id;
-  resetFilters();
-  create.reset();
-  renderQueue(`Sample queue restored.${saveTickets()}`);
-  renderDetail();
+reset.addEventListener("click", () => {
+  if (!window.confirm("Restore the sample queue? This removes the tickets and changes in your current guest queue.")) return;
+  queueRequest("reset", {
+    progress: "Restoring sample queue…",
+    onSuccess: () => {
+      resetFilters();
+      create.reset();
+      renderQueue();
+      feedback(byId("update-status"), "");
+      feedback(byId("create-status"), "");
+      feedback(connection, "Sample queue restored.");
+    },
+  });
 });
 
-renderQueue();
-renderDetail();
+importButton.addEventListener("click", () => {
+  queueRequest("import", {
+    payload: { tickets: legacyTickets },
+    progress: "Importing browser tickets…",
+    onSuccess: () => feedback(connection, "Browser tickets imported into this guest queue."),
+  });
+});
+
+reload.addEventListener("click", loadQueue);
+loadQueue();
