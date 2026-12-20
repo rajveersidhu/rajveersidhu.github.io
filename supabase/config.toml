@@ -1,4 +1,0 @@
-project_id = "portfolio-helpdesk"
-
-[functions.helpdesk-queue]
-verify_jwt = false

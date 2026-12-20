@@ -3,46 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore a local-only SSH authentication log analyzer with an interactive sample and report export.">
-  <title>Log Analyzer · Rajveer Sidhu</title>
-  <link rel="icon" type="image/png" href="../favicon.png">
-  <link rel="stylesheet" href="demos.css">
-  <script src="log-analyzer.js" defer></script>
+  <meta http-equiv="refresh" content="0; url=https://rajveersidhu.github.io/log-analyzer/">
+  <link rel="canonical" href="https://rajveersidhu.github.io/log-analyzer/">
+  <title>SSH Log Analyzer</title>
 </head>
-<body class="logs">
-  <header><div class="wrap">
-    <a href="../index.html#software">← Software projects</a>
-    <a href="https://github.com/rajveersidhu/log-analyzer">Original Python project on GitHub ↗</a>
-  </div></header>
-  <main class="wrap">
-    <div class="intro">
-      <h1>Log Analyzer</h1>
-      <p>Find repeated SSH login failures in a plain-text authentication log. Try the included sample or load your own log. Analysis runs in your browser and keeps the input on this device.</p>
-    </div>
-    <div class="workspace">
-      <section class="panel flow" aria-labelledby="findings-heading">
-        <h2 id="findings-heading">Findings</h2>
-        <dl class="stats">
-          <div><dt>Failed logins</dt><dd id="failure-count">0</dd></div>
-          <div><dt>Source IPs</dt><dd id="source-count">0</dd></div>
-          <div><dt>Flagged sources</dt><dd id="flagged-count">0</dd></div>
-        </dl>
-        <p id="analysis-status" class="small muted" role="status"></p>
-        <ul id="findings" class="records"></ul>
-        <button type="button" id="export" hidden>Download findings CSV</button>
-      </section>
-      <section class="panel flow" aria-labelledby="input-heading">
-        <h2 id="input-heading">SSH log input</h2>
-        <form class="flow" id="analyze">
-          <label class="label">Log lines<textarea id="log-input" class="log-input" rows="10" maxlength="524288" spellcheck="false" required></textarea></label>
-          <label class="label">Load a text file<input id="log-file" type="file" accept=".txt,.log,text/plain"></label>
-          <label class="label">Flag a source at this many failures<input id="threshold" type="number" min="2" max="1000" step="1" value="3" required></label>
-          <p id="input-error" class="small error" role="alert"></p>
-          <div class="actions"><button class="primary">Analyze log</button><button type="button" id="sample">Load sample</button></div>
-        </form>
-        <p class="small muted">Counts group OpenSSH password failures by source IP across the supplied log. A threshold flag helps prioritize review.</p>
-      </section>
-    </div>
-  </main>
+<body>
+  <p><a href="https://rajveersidhu.github.io/log-analyzer/">Open SSH Log Analyzer</a></p>
 </body>
 </html>
